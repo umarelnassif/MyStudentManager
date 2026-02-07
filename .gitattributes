@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Students</title>
+</head>
+<body>
+
+<h1>Students</h1>
+
+<a href="/students/create">Create New</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Enrollment Date</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="s : ${students}">
+        <td th:text="${s.lastName + ', ' + s.firstName}"></td>
+        <td th:text="${s.email}"></td>
+        <td th:text="${s.enrollmentDate}"></td>
+        <td>
+            <a th:href="@{/students/{id}(id=${s.id})}">Details</a>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
