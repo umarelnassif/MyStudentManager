@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Students</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .student-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .student-table th,
+        .student-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .student-table th {
+            background-color: #f2f2f2;
+        }
+
+        .student-table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .student-table tbody tr:hover {
+            background-color: #f0f8ff;
+        }
+
+        .actions a {
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Students</h1>
+
+<a href="/students/create">Create New Student</a>
+
+<table class="student-table">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Enrollment Date</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="s : ${students}">
+        <td th:text="${s.lastName + ', ' + s.firstName}"></td>
+        <td th:text="${s.email}"></td>
+        <td th:text="${s.enrollmentDate}"></td>
+        <td class="actions">
+            <a th:href="@{/students/{id}(id=${s.id})}">Details</a>
+            <a th:href="@{/students/{id}/edit(id=${s.id})}">Edit</a>
+            <a th:href="@{/students/{id}/delete(id=${s.id})}">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

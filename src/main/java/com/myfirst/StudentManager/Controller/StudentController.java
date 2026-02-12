@@ -4,7 +4,12 @@ import com.myfirst.StudentManager.Service.StudentService;
 import com.myfirst.StudentManager.dto.StudentRequest;
 import com.myfirst.StudentManager.dto.StudentResponse;
 import jakarta.validation.Valid;
+import org.jspecify.annotations.NonNull;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,8 +25,8 @@ public class StudentController {
     }
 
     @GetMapping
-    public List<StudentResponse> getAll() {
-        return service.getAllStudents();
+    public ResponseEntity<Page<StudentResponse>> getAll(@PageableDefault(size = 5, sort = "lastName")Pageable pageable) {
+        return ResponseEntity.ok(service.getAllStudents(pageable));
     }
 
     @GetMapping("/{id}")

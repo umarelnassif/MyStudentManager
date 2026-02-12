@@ -5,6 +5,10 @@ import com.myfirst.StudentManager.Repository.StudentRepository;
 import com.myfirst.StudentManager.dto.StudentRequest;
 import com.myfirst.StudentManager.dto.StudentResponse;
 import jakarta.transaction.Transactional;
+import jakarta.validation.constraints.NotNull;
+import org.jspecify.annotations.NonNull;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -20,13 +24,11 @@ public class StudentServiceImpl implements StudentService {
         this.repository = repository;
     }
 
-    @Override
-    public List<StudentResponse> getAllStudents() {
 
-        return repository.findAll(Sort.by("lastName"))
-                .stream()
-                .map(this::MapToResponse)
-                .toList();
+    @Override
+    public Page<@NonNull StudentResponse> getAllStudents(@NonNull Pageable pageable) {
+        return repository.findAll(pageable)
+                .map(this::MapToResponse);
     }
 
 
@@ -76,6 +78,7 @@ public class StudentServiceImpl implements StudentService {
     }
 
 
+    @NonNull
     private StudentResponse MapToResponse(Student student) {
         StudentResponse response = new StudentResponse();
         response.setId(student.getId());

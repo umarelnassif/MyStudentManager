@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .details {
+            max-width: 500px;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 5px;
+            background-color: #fafafa;
+        }
+
+        .details p {
+            margin: 10px 0;
+        }
+
+        .details strong {
+            width: 150px;
+            display: inline-block;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Student Details</h1>
+
+<div class="details">
+    <p>
+        <strong>Name:</strong>
+        <span th:text="${student.firstName + ' ' + student.lastName}"></span>
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        <span th:text="${student.email}"></span>
+    </p>
+
+    <p>
+        <strong>Enrollment Date:</strong>
+        <span th:text="${student.enrollmentDate}"></span>
+    </p>
+</div>
+
+<a href="/students">Back to List</a>
+
+</body>
+</html>
